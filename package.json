@@ -1,10 +1,10 @@
 {
-  "name": "",
+  "name": "uniflix-api",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "API REST de filmes com Node.js e Express",
+  "main": "server.js",
   "type": "module",
-  "license": "AGPL-version-3.0",
+  "license": "MIT",
   "private": false,
   "engines": {
     "node": ">= 14.0.0",
@@ -18,14 +18,12 @@
   "bugs": "",
   "keywords": [],
   "author": {
-    "name": "",
-    "email": "",
-    "url": ""
+    "name": "Mariah Bork"
   },
   "contributors": [],
   "scripts": {
-    "dev": "",
-    "test": ""
+    "start": "node server.js",
+    "dev": "node --watch server.js"
   },
   "dependencies": {
     "express": "^5.1.0"
