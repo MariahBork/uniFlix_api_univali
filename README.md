@@ -1,25 +1,25 @@
-# uniFlix — API REST de filmes
+# uniFlix — Movie REST API
 
-API REST em **Node.js** com **Express** para consultar um catálogo de filmes. Feita como
-exercício de back-end na faculdade, o projeto praticou criação de rotas, parâmetros de
-URL, filtros sobre uma coleção em memória e respostas HTTP com status adequado.
+A REST API in **Node.js** with **Express** for querying a movie catalog. Built as a back-end
+exercise, it practises route creation, URL parameters, filtering over an in-memory
+collection and returning the right HTTP status for each case.
 
-## O que a API faz
+## Routes
 
-| Rota | O que retorna |
+| Route | Returns |
 |---|---|
-| `GET /api` | Resposta simples para testar se o servidor está no ar |
-| `GET /posts` | Lista todos os filmes cadastrados |
-| `GET /posts/:id` | Um filme pelo id, ou 404 se não existir |
-| `GET /posts/ano/:ano` | Filmes lançados no ano informado |
-| `GET /posts/intervalo/:inicio/:fim` | Filmes lançados dentro de um intervalo de anos |
-| `GET /posts/genero/:genero` | Filmes de um gênero, sem diferenciar maiúsculas de minúsculas |
+| `GET /api` | A plain response to check the server is up |
+| `GET /posts` | Every movie in the catalog |
+| `GET /posts/:id` | One movie by id, or 404 if it does not exist |
+| `GET /posts/ano/:ano` | Movies released in that year |
+| `GET /posts/intervalo/:inicio/:fim` | Movies released within a range of years |
+| `GET /posts/genero/:genero` | Movies of a genre, case-insensitive |
 
-Cada filme tem `id`, `titulo`, `ano_lancamento`, `genero`, `imagem` e `resumo`.
+Each movie has `id`, `titulo`, `ano_lancamento`, `genero`, `imagem` and `resumo`.
 
-## Como executar
+## How to run
 
-Precisa do **Node.js 18 ou superior** (o projeto usa ES Modules e `node --watch`).
+Needs **Node.js 18 or above** (the project uses ES Modules and `node --watch`).
 
 ```bash
 git clone https://github.com/MariahBork/uniFlix_api_univali.git
@@ -28,15 +28,15 @@ npm install
 npm start
 ```
 
-O servidor sobe em `http://localhost:3000`. Para trocar a porta:
+The server listens on `http://localhost:3000`. To change the port:
 
 ```bash
 PORT=8080 npm start
 ```
 
-Em desenvolvimento, `npm run dev` reinicia o servidor a cada alteração.
+For development, `npm run dev` restarts the server on every change.
 
-## Exemplos
+## Examples
 
 ```bash
 curl http://localhost:3000/posts
@@ -46,7 +46,7 @@ curl http://localhost:3000/posts/intervalo/1990/2016
 curl http://localhost:3000/posts/genero/Drama
 ```
 
-Resposta de um filme encontrado:
+A single movie:
 
 ```json
 {
@@ -59,38 +59,38 @@ Resposta de um filme encontrado:
 }
 ```
 
-Quando o filtro não encontra nada, a resposta é `404` com uma mensagem explicando qual
-critério falhou.
+When a filter matches nothing, the response is `404` with a message naming the criterion
+that failed.
 
-## Decisões de implementação
+## Implementation decisions
 
-**Ordem das rotas.** As rotas com caminho fixo (`/posts/ano/:ano`,
-`/posts/intervalo/:inicio/:fim` e `/posts/genero/:genero`) são declaradas **antes** de
-`/posts/:id`. Em Express, a primeira rota que casa é a que responde, e `/posts/:id`
-casaria com `/posts/ano/2015` interpretando `ano` como id, devolvendo 404 indevido. Essa
-era a única versão do exercício em que os filtros não funcionavam.
+**Route order.** The fixed-path routes (`/posts/ano/:ano`, `/posts/intervalo/:inicio/:fim`
+and `/posts/genero/:genero`) are declared **before** `/posts/:id`. In Express the first
+route that matches is the one that responds, and `/posts/:id` would match
+`/posts/ano/2015` by reading `ano` as an id, returning a 404. This was the reason the
+filters never worked in the earlier version of the exercise.
 
-**Gênero com acento.** O parâmetro chega na URL codificado (`A%C3%A7%C3%A3o`), então a
-rota passa o valor por `decodeURIComponent` antes de comparar com o campo `genero`.
+**Accented genres.** The parameter arrives URL-encoded (`A%C3%A7%C3%A3o`), so the route runs
+it through `decodeURIComponent` before comparing with the `genero` field.
 
-**Coleção em memória.** Os filmes ficam num array no próprio arquivo. O foco do
-exercício era o roteamento, não persistência: não há banco de dados nem escrita.
+**In-memory collection.** The movies live in an array inside the file. The exercise was
+about routing, not persistence: there is no database and no write endpoint.
 
-## Estrutura
+## Structure
 
 ```
 uniFlix_api_univali/
-├── package.json     dependências e scripts
-├── server.js        servidor Express com as rotas
-└── .gitignore       ignora node_modules
+├── package.json     dependencies and scripts
+├── server.js        Express server with all routes
+└── .gitignore       ignores node_modules
 ```
 
-## Próximos passos
+## Next steps
 
-- Separar rotas, dados e servidor em arquivos próprios
-- Validar o formato do ano e do intervalo antes de filtrar
-- Adicionar testes com o `node:test` nativo
+- Split routes, data and server into separate files
+- Validate the year and the range format before filtering
+- Add tests with the native `node:test` runner
 
 ---
 
-**Autora:** Mariah Bork · Ciência da Computação, Univali
+**Author:** Mariah Bork · Computer Science, Univali
